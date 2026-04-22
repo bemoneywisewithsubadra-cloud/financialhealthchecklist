@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Health Checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #1A56A0;
+    --gold-light: #2D7DD2;
+    --dark: #F4F7FF;
+    --dark2: #FFFFFF;
+    --dark3: #E8EEF8;
+    --text: #0D1B2A;
+    --muted: #4A6080;
+    --green: #34D399;
+    --red: #F87171;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px 80px;
+    background-image: radial-gradient(ellipse at 15% 15%, rgba(26,86,160,0.06) 0%, transparent 55%),
+                      radial-gradient(ellipse at 85% 85%, rgba(52,211,153,0.04) 0%, transparent 55%);
+  }
+
+  header {
+    text-align: center;
+    max-width: 640px;
+    margin-bottom: 48px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  header h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  header p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .card {
+    background: var(--dark2);
+    border: 1px solid rgba(26,86,160,0.15);
+    border-radius: 18px;
+    padding: 36px 40px;
+    max-width: 680px;
+    width: 100%;
+    margin-bottom: 16px;
+    animation: fadeUp 0.5s ease both;
+    transition: border-color 0.3s;
+  }
+
+  .card:hover {
+    border-color: rgba(26,86,160,0.35);
+  }
+
+  .question-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .q-num {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    color: var(--gold);
+    min-width: 28px;
+    padding-top: 2px;
+    opacity: 0.7;
+  }
+
+  .q-text {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .toggle-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    margin-left: 46px;
+  }
+
+  .toggle-btn {
+    padding: 8px 24px;
+    border-radius: 100px;
+    border: 1.5px solid rgba(255,255,255,0.12);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+  }
+
+  .toggle-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .toggle-btn.yes.active {
+    background: rgba(76,175,130,0.18);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .toggle-btn.no.active {
+    background: rgba(224,92,92,0.15);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* Score panel */
+  .score-panel {
+    max-width: 680px;
+    width: 100%;
+    background: var(--dark2);
+    border: 1px solid rgba(26,86,160,0.15);
+    border-radius: 18px;
+    padding: 36px 40px;
+    margin-top: 12px;
+    text-align: center;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .score-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .score-number {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+    transition: all 0.4s ease;
+  }
+
+  .score-denom {
+    font-size: 20px;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  .score-bar-wrap {
+    margin: 24px auto 20px;
+    max-width: 440px;
+    height: 8px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, #2D7DD2, #1A56A0);
+    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    width: 0%;
+  }
+
+  .score-status {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    transition: color 0.4s;
+  }
+
+  .score-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .progress-line {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+
+  /* Zones legend */
+  .zones {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .zone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .zone-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.20s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.30s; }
+  .card:nth-child(7) { animation-delay: 0.35s; }
+  .card:nth-child(8) { animation-delay: 0.40s; }
+  .card:nth-child(9) { animation-delay: 0.45s; }
+  .card:nth-child(10) { animation-delay: 0.50s; }
+  .card:nth-child(11) { animation-delay: 0.52s; }
+  .card:nth-child(12) { animation-delay: 0.54s; }
+  .card:nth-child(13) { animation-delay: 0.56s; }
+  .card:nth-child(14) { animation-delay: 0.58s; }
+  .card:nth-child(15) { animation-delay: 0.60s; }
+  .card:nth-child(16) { animation-delay: 0.62s; }
+
+  .divider {
+    width: 100%;
+    max-width: 680px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(26,86,160,0.2), transparent);
+    margin: 32px 0;
+  }
+
+  @media (max-width: 520px) {
+    .card { padding: 24px 20px; }
+    .toggle-group { margin-left: 0; }
+    .score-panel { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Personal Finance</div>
+  <h1>Financial Health Checklist</h1>
+  <p>Answer each question honestly to assess where you stand and uncover gaps in your financial plan.</p>
+</header>
+
+<div id="questions"></div>
+
+<div class="divider"></div>
+
+<div class="score-panel">
+  <div class="score-label">Your Score</div>
+  <div>
+    <span class="score-number" id="scoreNum">0</span><span class="score-number score-denom">/16</span>
+  </div>
+  <div class="score-bar-wrap">
+    <div class="score-bar-fill" id="scoreBar"></div>
+  </div>
+  <div class="score-status" id="scoreStatus">—</div>
+  <div class="score-desc" id="scoreDesc">Answer the questions above to see your financial health status.</div>
+  <div class="progress-line" id="progressLine">0 of 16 answered</div>
+
+  <div class="zones">
+    <div class="zone"><div class="zone-dot" style="background:#E05C5C"></div> 0–5: Very Poor</div>
+    <div class="zone"><div class="zone-dot" style="background:#E8C97A"></div> 6–11: Moderate</div>
+    <div class="zone"><div class="zone-dot" style="background:#4CAF82"></div> 12–16: Good</div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  "Do you have life insurance coverage of at least 10 times your annual income?",
+  "Do you have a personal health insurance policy (excluding your employer-provided policy)?",
+  "Is your health insurance policy a family floater that covers all dependents?",
+  "Do you have a personal accident insurance policy with a minimum ₹1 crore cover?",
+  "Have you maintained an emergency fund that covers at least 12 months of household expenses?",
+  "Do you know your retirement corpus requirement (Retirement Planning Number)? Have you started planning for it?",
+  "Have you planned and secured funds for your child's education?",
+  "Have you planned and secured funds for your child's marriage?",
+  "Are you investing in equity or other asset classes aligned with your short-term and long-term financial goals?",
+  "Do you have a tax-saving strategy aligned with your financial goals?",
+  "Are you regularly reviewing and rebalancing your investment portfolio?",
+  "Are you free from high-interest debt, such as credit cards or personal loans?",
+  "Do you track your monthly income, expenses, and savings?",
+  "Do you review your financial goals at least once a year?",
+  "Have you nominated beneficiaries for all your financial accounts and insurance policies?",
+  "Have you created a Will or Estate Plan to secure your family's future?"
+];
+
+const answers = new Array(16).fill(null);
+
+const container = document.getElementById('questions');
+
+questions.forEach((q, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="question-row">
+      <div class="q-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="q-text">${q}</div>
+    </div>
+    <div class="toggle-group">
+      <button class="toggle-btn yes" data-index="${i}" data-val="yes">✓ Yes</button>
+      <button class="toggle-btn no" data-index="${i}" data-val="no">✗ No</button>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+document.querySelectorAll('.toggle-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const idx = parseInt(btn.dataset.index);
+    const val = btn.dataset.val;
+    answers[idx] = val;
+
+    const group = btn.closest('.toggle-group');
+    group.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    updateScore();
+  });
+});
+
+function updateScore() {
+  const yesCount = answers.filter(a => a === 'yes').length;
+  const answered = answers.filter(a => a !== null).length;
+
+  document.getElementById('scoreNum').textContent = yesCount;
+  document.getElementById('scoreBar').style.width = (yesCount / 16 * 100) + '%';
+  document.getElementById('progressLine').textContent = `${answered} of 16 answered`;
+
+  let status, desc, color;
+  if (answered === 0) {
+    status = '—';
+    desc = 'Answer the questions above to see your financial health status.';
+    color = 'var(--muted)';
+  } else if (yesCount <= 5) {
+    status = '⚠ Very Poor';
+    desc = 'You urgently need to plan your finances. Consider consulting a financial advisor to get started immediately.';
+    color = '#E05C5C';
+  } else if (yesCount <= 11) {
+    status = '◑ Average / Moderate';
+    desc = 'You have some building blocks in place. Review your current plan carefully and address the gaps identified above.';
+    color = '#E8C97A';
+  } else {
+    status = '✓ Good';
+    desc = 'You are in a healthy financial position. Keep reviewing regularly and stay on track with your goals.';
+    color = '#4CAF82';
+  }
+
+  document.getElementById('scoreStatus').textContent = status;
+  document.getElementById('scoreStatus').style.color = color;
+  document.getElementById('scoreDesc').textContent = desc;
+}
+</script>
+</body>
+</html>
